@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Synthèse Konoha & Suna</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--tx:#2a2420;--mu:#7a6f64;--ac:#b5451b;--bd:#e3d9c8;--mk:#ffe08a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#221c16;--tx:#eee6d8;--mu:#a39682;--ac:#ff8a5c;--bd:#3a3026;--mk:#7a5d00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#221c16;--tx:#eee6d8;--mu:#a39682;--ac:#ff8a5c;--bd:#3a3026;--mk:#7a5d00;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Georgia,"Times New Roman",serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);padding:12px 16px;z-index:5}
+h1{margin:0 0 8px;font-size:20px}h1 span{color:var(--ac)}
+#q{width:100%;padding:10px 14px;font:inherit;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--tx)}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+nav a{white-space:nowrap;font:13px system-ui,sans-serif;padding:4px 10px;border:1px solid var(--bd);border-radius:999px;color:var(--mu);text-decoration:none}
+nav a:hover{color:var(--ac);border-color:var(--ac)}
+main{max-width:860px;margin:0 auto;padding:12px 16px 60px}
+section{margin-top:26px}h2{font-size:19px;color:var(--ac);border-bottom:2px solid var(--bd);padding-bottom:4px}
+.note{font-size:14px;color:var(--mu);margin:-4px 0 8px}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 13px;margin:7px 0;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.it b{display:block}.it small{color:var(--mu);font-size:14px;display:block}
+.bd{font:600 12px system-ui,sans-serif;background:var(--ac);color:#fff;padding:2px 8px;border-radius:99px;white-space:nowrap;flex:none}
+.bd[data-l="N1"]{background:#6b8e4e}.bd[data-l="N2"]{background:#a38b2a}.bd[data-l="N3"]{background:#c27a1c}.bd[data-l="N4"]{background:#b5451b}.bd[data-l="N5"]{background:#7d1f2e}
+mark{background:var(--mk);color:inherit;border-radius:3px}
+#none{display:none;text-align:center;color:var(--mu);margin-top:40px}
+.hide{display:none!important}
+</style></head><body>
+<header><h1>Synthèse <span>Konoha</span> · Suna</h1>
+<input id="q" type="search" placeholder="Rechercher (ex : mudra, Hokage, trahison, rançon, 210-2…)" autocomplete="off">
+<nav id="nav"></nav></header>
+<main id="m"></main><p id="none">Aucun résultat.</p>
+<script>
+const D=[
+["roi","Règlement d’ordre intérieur (7 chapitres)",[
+["1 · Comportement"],["2 · Prise de parole"],["3 · Déplacements dans l’académie"],["4 · Utilisation du chakra"],["5 · Autorité et discipline"],["6 · Respect du corps professoral"],["7 · Terrain d’entraînement"]]],
+["mudras","Mudras",[
+["Rat","Initier le chakra"],["Bœuf","Structure et empêche la dispersion"],["Tigre","Amplifier et intensifier le chakra","Katon"],["Lièvre","Fluidifier le flux"],["Dragon","Concentrer sous forme dense"],["Serpent","Apporter et affiner la précision","Raiton · Doton"],["Cheval","Intensifier et accélérer"],["Chèvre (bélier)","Harmoniser"],["Singe","Coordonner les enchaînements"],["Coq (oiseau)","Projeter et diriger","Futon"],["Chien","Protéger et structurer","Suiton"],["Cochon (sanglier)","Libération + chakra brut"]]],
+["feu","Volonté du Feu",[
+["Origine","Nindo du 1er Hokage, Hashirama Senju. Les villageois sont des feuilles."],
+["Pilier 1","Volonté de protéger Konoha"],["Pilier 2","Transmission des rêves (pensées, ambitions…)"]]],
+["regles","Les 8 règles d’or",[
+["1 · Loyauté au village","Loyal envers le Hokage et le village"],["2 · Respect de la hiérarchie"],["3 · Priorité à la mission","Avant toute distraction"],["4 · Protection des habitants","Village et habitants"],["5 · Secret et discrétion","Ne pas révéler les secrets"],["6 · Respect entre shinobis"],["7 · Maîtrise de soi","Sang-froid, maîtriser ses émotions"],["8 · Honneur et responsabilité","Assumer ses bêtises"]]],
+["hier","Hiérarchie de Konoha (modifiée le 17/11)",[
+["Hokage","Zhao Hyuga"],["Bras droit","Hanma Senju, Kaito Uchiha"],["Conseiller du Hokage","Zayn Hyuga"],["Commandants Jonin","Ryuji Uchiha, Seiko Uvo, Hanma Senju"],["Chef du Conseil du feu","Tsukito Hoshino"],
+["Conseil du feu","Yaiko Okira (Savoir) · Zayn Hyuga (Lois) · Kaori Fukuhara (Festivités) · Kuzan Shinokawa (Paix) · Iruka Senju (Ryos) · Ranki Hoshino (Information)"],
+["Jonin","Latto Yotsuki, Hizuki Hyuga, Zenko Zen, Iruka Senju, Gin Naka, Soya Takashi, GunWoo Arasaka, Shikazen Nara, Chozo Akimichi, Zayn Hyuga, Tori Kazura, Chosaa Akimichi, Satsuma Uchiha, Kaito Uchiha"]]],
+["sect","Sections (mise à jour 20/11)",[
+["Militaire","Gérant Hizuki Hyuga · Cogérant Kisagi Hyuga · Instruction Eishun Kizuma · Offensive Hizuki Hyuga · Reconnaissance Zayro Zekai · Médical Hoïshima Kaise · Redressement Gin Naka · Centre de formation Chosaa Akimichi"],
+["Académique","Gérant Yaïko Okira · Co-gérants Hina Amano, Kitaro Zo"],
+["Police militaire","Gérant Yora Uchiha · Co-gérant Higashi Otsume"],
+["Médicale","Gérant Senma Kojiro"],
+["Économique","Gérant Masuku Enko · Co-gérants Rey Yara, Suzuya Amagetsu · Économie Ryoka Senju · Logistique Ryushi Muga + Iruka Senju / Seiko Uvo · Événementiel Akai Fujita, Karya K · Forge Kansaki Kazura · Artisanat : vacant"],
+["Diplomatie","Gérant Kuzan Shinokawa · Co-gérants Tadao Shinokawa, Tsukito Hoshino, Kayomu Yugiri"],
+["Bureau des missions","Gérant Zeo Aikawa · Co-gérant Kazan Hayashi"],
+["Judiciaire","Gérant Mirai Soryo · Co-gérant Kai Soryo"],
+["Scientifique","Superviseur Shiro Amakawa · Gérants Ayaka Soryo, Yume Yamikure · Hana-Do Ory Souta Morikawa · Archéologie Samato Karasawa, Hoichi Arakawa"],
+["Arts et Talents","Gérant Kaen Kure · Sumo Chosaa Akimichi · Cuisine Shinse Utamaru · Arts divers Hinako Higarashi, Edo Shinzo · Journalisme Jin Aozora, Inda Shiori"],
+["Orphelinat","Gérant Takkan Fukuro · Co-gérants Yoru Fukuro, Yume Aoki"]]],
+["cp","Code pénal de Konoha · principes",[
+["Autorité","Sous le Hokage Zhao Hyûga ; l’intérêt de la nation prime sur les intérêts individuels, claniques et militaires."],
+["Catégories","Contravention (sans prison) · Délit (N2–N3 avec prison) · Crime (N4–N5 avec prison, ou perpétuité/mort)."],
+["Barème des amendes (léger / ordinaire / lourd)","N1 25k/35k/50k · N2 50k/75k/100k · N3 100k/150k/200k · N4 200k/300k/400k · N5 400k/550k/750k ryō. Plafond cumulé : 750 000 ryō par affaire."],
+["Prison","Durée fixée au cas par cas par le Hokage ou le juge, en années. Le niveau n’impose aucune durée."],
+["Amende sans jugement","Tout policier peut verbaliser N1–N3. Délai de paiement max 1 an ; impayé = pas de promotion, rétrogradation possible."],
+["Placement d’apaisement","N1–N2, sans jugement, max 1 lune (1 h), cumul avec vérification d’identité et garde à vue."],
+["Rachat de peine","100 000 ryō par an de prison (au prorata). Impossible pour perpétuité et mort."],
+["Perpétuité / mort","Seulement si l’article le prévoit. Mort : décision motivée + réexamen par un autre magistrat + confirmation du Hokage. Interdite contre un mineur civil."],
+["Camp de redressement","Alternative ou lieu d’exécution de la peine ; son temps s’impute sur la durée de prison."],
+["Récidive / concours","Pas de doublement automatique. Un même fait ne se paie pas deux fois ; faits distincts = sanctions séparées dans le plafond."]]],
+["cpr","Code pénal · régimes particuliers",[
+["Hokage (Ranma Senju)","Pleins pouvoirs et immunité pénale absolue, conservée pour les actes du mandat. Peut refuser un procès équitable."],
+["Forces Spéciales","Pleins pouvoirs, sans mandat, immunité absolue, aucun contrôle judiciaire, sous l’autorité du Hokage."],
+["Division 0","Peut blesser, mutiler ou tuer pour faire respecter les normes militaires, sans poursuite."],
+["Satsuma Uchiha","Intrus dans un domaine de Clan Majeur ou une propriété civile (dont les appartements du 09/11/2026) : tous droits sur lui, y compris la mort, pendant 3 mois. Le juge doit être informé avant, sans pouvoir s’y opposer."],
+["Commandants Jonin, Jonin militaires, Conseillers du Feu","Peuvent infliger tout préjudice physique ou moral pour une raison réelle ; ne peuvent pas tuer volontairement."],
+["Clans et Familles Majeurs","Affaires internes exclusives, combats à mort compris."],
+["Légitime défense","Force nécessaire face à une atteinte réelle et actuelle ; force létale seulement en cas de danger de mort."]]],
+["inf","Code pénal · infractions (niveau de base · aggravé)",[
+["210-1 Assassinat","Préméditation ou guet-apens","N5"],["210-2 Homicide volontaire","","N5"],["210-3 Homicide involontaire","","N4"],["210-4 Provocation au suicide","Mort provoquée : N4","N3"],
+["220-1 Agression","Blessures graves ou victime entravée : N4 · mutilation : N5","N2"],["220-2 Enlèvement, séquestration","Rançon ou chantage : N4 · vie en danger : N5","N3"],["220-3 Torture","Mutilation ou abus de fonction : N5","N4"],["220-4 Trafic d’organes","","N5"],
+["230-1 Injure, diffamation","Sans prison","N1"],["230-2 Menaces","Menace de mort ou contre une fonction : N3","N1"],["230-3 Divulgation exposant une personne","Agression facilitée : N4","N3"],
+["310-1 Refus d’injonction légale","Avec violences : N3","N2"],["310-2 Refus d’identification","Sans prison","N1"],["310-3 Omission de secours, entrave","","N3"],["310-4 Fausse alerte","Défenses détournées : N3","N1"],
+["320-1 Ivresse troublant l’ordre","","N1"],["320-2 Émeute","Armée : N4 · blessures graves : N5","N3"],["320-3 Usage irrégulier du chakra","Sauts et courses au chakra interdits au village · dangereux : N3","N1"],["320-4 Tenue militaire parodique","Refus après sommation : N2","N1"],["320-5 Consommer des loutres","","N1"],
+["330-1 Trouble à l’audience","","N1"],["330-2 Faux témoignage","Visant une condamnation à mort : N5","N3"],["330-3 Évasion","Violences, otage, complicité : N4","N3"],["330-4 Falsification de preuves","Par un agent : N4","N3"],["330-5 Dissimulation d’un criminel","","N3"],["330-6 Non-signalement d’un danger","","N2"],["330-7 Dénonciation mensongère","Procédure abusive : N1","N3"],
+["340-1 Usurpation d’identité ou de fonction","Ordre militaire détourné : N4","N3"],["340-2 Faux et usage de faux","Atteinte à la défense : N4","N3"],["340-3 Corruption","Assistance à l’ennemi : N5","N4"],["340-4 Abus d’autorité","Détention prolongée avec violences : N5","N4"],["340-6 Violation du secret professionnel","","N3"],["340-7 Pratique médicale frauduleuse","Blessures graves : N4","N3"],
+["350-1 Association criminelle","","N4"],["350-2 Attentat, massacre","Massacre : N5 échelon lourd, perpétuité ou mort possible","N5"],["360-1 Arme utilisée pour intimider","","N3"],["370-1 Recel (N2) et blanchiment (N3)","","N2"],["370-2 Financement criminel","Attaque contre Konoha : N5","N4"],["370-3 Fraude aux taxes","","N3"],
+["410-1 Vol","Effraction, violences, abus de fonction : N3","N2"],["410-2 Attaque à des fins de vol","","N4"],["410-3 Extorsion","Racket ou violences graves : N4","N3"],["410-4 Escroquerie","Plusieurs victimes : N4","N3"],["410-5 Abus de confiance","Ressources publiques ou de mission : N4","N3"],
+["420-1 Dégradation","Interdit de creuser le sol ou couper des arbres · destruction : N2","N1"],["420-2 Effraction","Espace réservé : N3","N2"],["420-3 Intrusion","Monter sur les toits : N1","N2"],["420-4 Violation de domicile par un agent","","N4"],["420-5 Occupation illégale","Avec dégradations : N3","N2"],["420-6 Profanation","Dissimuler une dépouille : N4 · l’exploiter : N5","N3"],["420-7 Dépôt illégal","Matières dangereuses : N3","N1"],
+["430-1 Occupation du domaine public","Obstruction persistante : N2","N1"],["430-2 Incendie volontaire","Personnes exposées : N5","N4"],["430-3 Accès au palais et au-delà des marches","Réservé aux Commandants Jonin, Jonin, Conseillers, gérants et cogérants, Division 0, Police (raison identifiable), en tenue de service","N3"],
+["510-2 Division sociale","N4 si campagne organisée, répétition ou usage d’une fonction · N5 si affrontements ou défense désorganisée · mort possible, même sans violence","N3"],["510-3 Rébellion, prise de pouvoir","Avec massacres : perpétuité ou mort","N5"],["520-1 Trahison","Désertion, espionnage, divulgation de secrets, sabotage : perpétuité ou mort, sans circonstance aggravante","N5"],
+["530-1 Devoir d’investissement","Section, formation, événements · persistance : N4","N3"],["530-2 Dire « Sensei » à un supérieur","Refus persistant : N2","N1"],["530-3 Posture respectueuse devant le Hokage","Refus persistant : N2","N1"]]],
+["tr","Traité diplomatique Suna & Konoha",[
+["Lieux diplomatiques","Neutres (Anakimura). Annonce mondiale avant toute rencontre, masque interdit, seul le diplomate parle. Immunité de trajet, 15 min pour partir. Sommet de 1h30 max."],
+["Accords","Définitifs, aucune dette, paiement sous 3 mois sans intérêt. Libérer un Jonin ou plus exige un gérant, cogérant ou superviseur. Accord obtenu par mensonge : remboursement + amende."],
+["Zones de repli","Kokoro et le Monastère : interdites aux shinobis de Konoha (marchands : annonce, 5 min max)."],
+["Prisonniers","Soins, nourriture, lit et toilettes garantis. Insultes : punition physique mineure, mort en cas de récidive. Mensonge : sanction pouvant aller jusqu’à la mort. Crime de guerre en cellule : libération gratuite."],
+["Délais de contact","Contact diplomatique sous 1 h après l’appel au repli. Jusqu’à Tokubetsu Jonin : libération gratuite après 1h30 de faute des geôliers. Jonin et CMJ : détention 1 mois max. Libération avant toute période de guerre."],
+["Captures de drapeaux","De 1 h après le début du mois à 1 h avant la fin. Préparation 20 min max, absence de 10 min = drapeau perdu. Diplomatie obligatoire avant ; prix d’un point : 150 000 à 400 000 ryō. Délai de 1 h entre deux captures."],
+["Tenue","Tenue tactique obligatoire, masque interdit (exceptions : Akimichi pour la tenue, Roran pour le masque)."],
+["Escouades (pays neutre)","2 genin confirmés + 4 chunin + 4 konin · 3 genin + 4 chunin + 3 konin · 7 genin + 2 chunin + 1 tokubetsu jonin. Pays des Marais : 5 konin + 5 tokubetsu jonin. Clan/taijutsuka : 5 max."],
+["Convois et charrettes","Convoi : 5 konin + 5 TKJ (+1 à 2 jonin), taxe 100 000 ryō, diplomatie obligatoire. Charrette : genin confirmés et chunin seulement."],
+["Conquête","Un pays neutre se possède via son bastion. Prisonniers capturés dans un pays conquis : valeur x1,5."],
+["Intrusion en pays adverse","Interdite sans laissez-passer (émis par gérants diplomatiques et conseils). Capturé sans laissez-passer : à la merci du pays."],
+["Batailles sauvages et hauts gradés","Trois fronts simultanés. Un Jonin capturé n’est plus tué d’office : rançon, échange contre un bastion ou compensations."],
+["Immunités","Escouades du BDM et médicales intouchables si annoncées, en tenue, en mission ou en transit (lavande au Pays des Plages pour les médicales). Abus : perte d’immunité."],
+["Prix des prisonniers (ryō)","Chunin 25k · Konin 30k · Tokubetsu Jonin 50k · Jonin 800k (max 1 M) · Commandant Jonin adaptable. Clan majeur x1,25 · gérant x1,25 · bastion du capteur x1,50 · cumul clan + gérant x1,75."],
+["Brisé de traité","50 000 ryō : intrusion en diplomatie, mensonge, refus de négocier, parole non autorisée, mauvaise composition, abus d’immunité, tenue absente, revenir sur un accord…","50k"],
+["Crime de guerre","800 000 ryō : torture, techniques sur prisonnier, repli en zone civile, vol d’artefact, attaque d’une escouade annoncée, mutilation de dôjutsu, non-libération avant la guerre…","800k"],
+["Crime contre l’humanité","Risque de mort permanente : agression d’un lieu diplomatique, de civils ou d’un village, expérimentation, arme chimique."],
+["Mépris du traité","Multiplicateur x2, non cumulable."],
+["Signataires","Suna : Kosa Sabaku (Kazekage), Sena Zetsubo, Akaime Hayko · Konoha : Zhao Hyuga (Hokage), Kusan Shinokawa"]]]
+];
+const m=document.getElementById("m"),nav=document.getElementById("nav");
+D.forEach(([id,t,items])=>{const s=document.createElement("section");s.id=id;
+s.innerHTML="<h2>"+t+"</h2>"+items.map(([a,b,c])=>{
+const l=/^N\d$/.test(c||"")?c:"";const bd=c?'<span class="bd" '+(l?'data-l="'+l+'"':"")+">"+c+"</span>":"";
+return '<div class="it"><div><b>'+a+"</b>"+(b?"<small>"+b+"</small>":"")+"</div>"+bd+"</div>"}).join("");
+m.appendChild(s);const a=document.createElement("a");a.href="#"+id;a.textContent=t.split(" · ")[0].split(" (")[0];nav.appendChild(a)});
+const raw=new Map();document.querySelectorAll(".it").forEach(e=>raw.set(e,e.innerHTML));
+const nf=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+document.getElementById("q").addEventListener("input",e=>{
+const q=nf(e.target.value.trim());let n=0;
+document.querySelectorAll("section").forEach(s=>{let c=0;
+s.querySelectorAll(".it").forEach(it=>{it.innerHTML=raw.get(it);
+const ok=!q||nf(it.textContent).includes(q)||nf(s.querySelector("h2").textContent).includes(q);
+it.classList.toggle("hide",!ok);if(ok){c++;if(q)hl(it,q)}});
+s.classList.toggle("hide",!c);n+=c});
+document.getElementById("none").style.display=n?"none":"block"});
+function hl(el,q){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);
+L.forEach(t=>{const x=nf(t.data),i=x.indexOf(q);if(i<0)return;const r=document.createRange();r.setStart(t,i);r.setEnd(t,i+q.length);const k=document.createElement("mark");r.surroundContents(k)})}
+</script></body></html>
